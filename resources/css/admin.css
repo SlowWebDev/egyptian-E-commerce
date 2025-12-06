@@ -1,0 +1,1061 @@
+/**
+ * Admin Panel CSS - Organized & Theme-Ready
+ * @author SlowWebDev
+ * @version 4.0
+  */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   1. CSS VARIABLES - THEME COLORS
+   ============================================ */
+
+:root {
+    /* === Primary Brand Color === */
+    --admin-primary: #3b82f6;
+    /* Blue-600 */
+    --admin-primary-hover: #2563eb;
+    /* Blue-700 */
+    --admin-primary-light: #60a5fa;
+    /* Blue-400 */
+    --admin-primary-dark: #1e40af;
+    /* Blue-800 */
+
+    /* === Background Colors === */
+    --admin-bg-main: #111827;
+    /* Gray-900 - Main background */
+    --admin-bg-sidebar: #1f2937;
+    /* Gray-800 - Sidebar */
+    --admin-bg-card: #1f2937;
+    /* Gray-800 - Cards */
+    --admin-bg-input: #374151;
+    /* Gray-700 - Input fields */
+    --admin-bg-hover: #4b5563;
+    /* Gray-600 - Hover states */
+
+    /* === Text Colors === */
+    --admin-text-main: #ffffff;
+    /* White - Primary text */
+    --admin-text-muted: #9ca3af;
+    /* Gray-400 - Secondary text */
+    --admin-text-dim: #6b7280;
+    /* Gray-500 - Tertiary text */
+
+    /* === Border Colors === */
+    --admin-border: #374151;
+    /* Gray-700 - Default border */
+    --admin-border-light: #4b5563;
+    /* Gray-600 - Light border */
+    --admin-border-dark: #1f2937;
+    /* Gray-800 - Dark border */
+
+    /* === Status Colors === */
+    --admin-success: #10b981;
+    /* Emerald-600 */
+    --admin-success-light: #34d399;
+    /* Emerald-400 */
+    --admin-success-dark: #059669;
+    /* Emerald-700 */
+
+    --admin-warning: #f59e0b;
+    /* Amber-600 */
+    --admin-warning-light: #fbbf24;
+    /* Amber-400 */
+    --admin-warning-dark: #d97706;
+    /* Amber-700 */
+
+    --admin-danger: #ef4444;
+    /* Red-600 */
+    --admin-danger-light: #f87171;
+    /* Red-400 */
+    --admin-danger-dark: #dc2626;
+    /* Red-700 */
+
+    --admin-info: #3b82f6;
+    /* Blue-600 */
+    --admin-info-light: #60a5fa;
+    /* Blue-400 */
+
+    /* === Accent Colors === */
+    --admin-purple: #8b5cf6;
+    /* Purple-600 */
+    --admin-indigo: #6366f1;
+    /* Indigo-600 */
+}
+
+/* ============================================
+   2. LAYOUT & STRUCTURE
+============================================ */
+
+.admin-main-content {
+    @apply flex-1 mr-64 min-h-screen flex flex-col;
+    background-color: var(--admin-bg-main);
+}
+
+.admin-content-area {
+    @apply flex-1 p-6;
+}
+
+/* ============================================
+   3. TYPOGRAPHY & HEADERS
+============================================ */
+
+.admin-page-header {
+    @apply flex flex-col lg:flex-row lg:justify-between lg:items-center gap-6 mb-8 p-6 lg:p-8 rounded-2xl shadow-xl;
+    background: linear-gradient(to right, var(--admin-bg-sidebar), var(--admin-bg-card));
+    border: 1px solid var(--admin-border-light);
+}
+
+.admin-page-title {
+    @apply text-2xl lg:text-3xl font-bold mb-2 leading-tight;
+    color: var(--admin-text-main);
+}
+
+.admin-page-description {
+    @apply text-base leading-relaxed;
+    color: var(--admin-text-muted);
+}
+
+.admin-section-title {
+    @apply flex items-center gap-3 text-lg font-semibold mb-4;
+    color: var(--admin-text-main);
+}
+
+.admin-section-text {
+    @apply leading-relaxed;
+    color: var(--admin-text-muted);
+}
+
+/* ============================================
+   4. CARDS & CONTAINERS
+============================================ */
+
+.admin-card {
+    @apply rounded-xl p-6;
+    background-color: var(--admin-bg-card);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-form-container {
+    @apply admin-card max-w-none w-full;
+}
+
+.admin-content-container {
+    @apply admin-card w-full;
+    overflow: hidden;
+}
+
+.admin-info-card {
+    @apply admin-card;
+}
+
+.admin-stat-card {
+    @apply rounded-xl p-6;
+    background: linear-gradient(to bottom right, var(--admin-bg-sidebar), var(--admin-bg-card));
+    border: 1px solid var(--admin-border);
+}
+
+/* ============================================
+   5. BUTTONS
+============================================ */
+
+.admin-btn {
+    @apply inline-flex items-center gap-2.5 px-5 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 border-0 outline-none shadow-sm hover:shadow-md;
+    focus-visible: ring-2 ring-offset-2;
+}
+
+.admin-btn i {
+    @apply text-base;
+}
+
+.admin-btn-primary {
+    @apply admin-btn text-white w-full sm:w-auto justify-center;
+    background-color: var(--admin-primary);
+}
+
+.admin-btn-primary:hover {
+    background-color: var(--admin-primary-hover);
+}
+
+.admin-btn-primary:active {
+    background-color: var(--admin-primary-dark);
+}
+
+.admin-btn-primary:focus {
+    ring-color: var(--admin-primary);
+}
+
+.admin-btn-secondary {
+    @apply admin-btn text-white w-full sm:w-auto justify-center;
+    background-color: var(--admin-bg-hover);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-btn-secondary:hover {
+    background-color: var(--admin-border-light);
+}
+
+.admin-btn-success {
+    @apply admin-btn text-white w-full sm:w-auto justify-center;
+    background-color: var(--admin-success);
+}
+
+.admin-btn-success:hover {
+    background-color: var(--admin-success-dark);
+}
+
+.admin-btn-danger {
+    @apply admin-btn text-white w-full sm:w-auto justify-center;
+    background-color: var(--admin-danger);
+}
+
+.admin-btn-danger:hover {
+    background-color: var(--admin-danger-dark);
+}
+
+/* Action Buttons (for tables) */
+.admin-action-btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 min-w-[36px] min-h-[36px];
+}
+
+.admin-action-btn i {
+    @apply text-sm;
+}
+
+/* ============================================
+   6. FORMS & INPUTS
+============================================ */
+
+.admin-form-group {
+    @apply space-y-2;
+}
+
+.admin-form-row {
+    @apply grid gap-6;
+}
+
+.admin-form-row-2 {
+    @apply grid gap-6 grid-cols-1 lg:grid-cols-2;
+}
+
+.admin-label {
+    @apply block text-sm font-medium;
+    color: var(--admin-text-muted);
+}
+
+.admin-label-required::after {
+    content: ' *';
+    color: var(--admin-danger);
+}
+
+.admin-input,
+.admin-select,
+.admin-textarea {
+    @apply w-full px-4 py-2.5 rounded-lg transition-all duration-200;
+    background-color: var(--admin-bg-input);
+    border: 1px solid var(--admin-border);
+    color: var(--admin-text-main);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-input::placeholder,
+.admin-select::placeholder,
+.admin-textarea::placeholder {
+    color: var(--admin-text-dim);
+}
+
+.admin-input:focus,
+.admin-select:focus,
+.admin-textarea:focus {
+    @apply outline-none ring-2;
+    border-color: var(--admin-primary);
+    ring-color: var(--admin-primary);
+    ring-opacity: 0.2;
+}
+
+.admin-textarea {
+    @apply min-h-[120px] resize-y;
+    white-space: pre-wrap;
+}
+
+.admin-input.error,
+.admin-select.error,
+.admin-textarea.error {
+    @apply ring-2;
+    border-color: var(--admin-danger);
+    ring-color: var(--admin-danger);
+    ring-opacity: 0.2;
+}
+
+.admin-error-message {
+    @apply text-sm flex items-center gap-1;
+    color: var(--admin-danger-light);
+}
+
+.admin-success-message {
+    @apply text-sm flex items-center gap-1;
+    color: var(--admin-success-light);
+}
+
+/* File Uploads */
+.admin-upload-area {
+    @apply border-2 border-dashed rounded-lg p-6 text-center transition-colors cursor-pointer;
+    border-color: var(--admin-border-light);
+}
+
+.admin-upload-area:hover {
+    border-color: var(--admin-primary);
+}
+
+.admin-upload-content {
+    @apply space-y-3;
+}
+
+.admin-upload-icon {
+    @apply text-4xl;
+    color: var(--admin-text-dim);
+}
+
+.admin-upload-label {
+    @apply cursor-pointer font-medium transition-colors;
+    color: var(--admin-text-main);
+}
+
+.admin-upload-label:hover {
+    color: var(--admin-primary-light);
+}
+
+.admin-upload-hint {
+    @apply text-sm;
+    color: var(--admin-text-dim);
+}
+
+.admin-preview-image,
+.admin-image-thumb {
+    @apply rounded-lg object-cover;
+    border: 1px solid var(--admin-border-light);
+}
+
+.admin-preview-image {
+    @apply w-full h-48;
+}
+
+.admin-image-thumb {
+    @apply w-full max-w-xs h-auto;
+}
+
+.admin-remove-btn {
+    @apply absolute -top-2 -right-2 w-6 h-6 text-white rounded-full flex items-center justify-center text-sm transition-colors;
+    background-color: var(--admin-danger);
+}
+
+.admin-remove-btn:hover {
+    background-color: var(--admin-danger-dark);
+}
+
+.admin-file-upload {
+    @apply space-y-4;
+}
+
+.admin-image-preview {
+    @apply mt-4;
+}
+
+.admin-preview-container {
+    @apply relative inline-block;
+}
+
+/* Gallery */
+.admin-gallery-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4;
+}
+
+.admin-gallery-item {
+    @apply relative rounded-lg overflow-hidden;
+    background-color: var(--admin-bg-input);
+    border: 1px solid var(--admin-border-light);
+    aspect-ratio: 1;
+}
+
+.admin-gallery-image {
+    @apply w-full h-full object-cover;
+}
+
+.admin-gallery-count {
+    @apply text-sm mt-2;
+    color: var(--admin-text-dim);
+}
+
+.admin-gallery-overlay {
+    @apply absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center;
+}
+
+.admin-gallery-link {
+    @apply transition-colors text-xl;
+    color: var(--admin-text-main);
+}
+
+.admin-gallery-link:hover {
+    color: var(--admin-primary-light);
+}
+
+/* ============================================
+   7. TABLES
+============================================ */
+
+.admin-table-container {
+    @apply overflow-hidden rounded-xl;
+    background-color: var(--admin-bg-card);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-table,
+.admin-main-table {
+    @apply min-w-full;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table-header {
+    @apply px-6 py-4 text-left text-sm font-semibold;
+    background-color: rgba(17, 24, 39, 0.5);
+    color: var(--admin-text-muted);
+    border-bottom: 1px solid var(--admin-border-light);
+}
+
+.admin-table-body {
+    background-color: var(--admin-bg-card);
+}
+
+.admin-table-row {
+    @apply transition-colors;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-table-row:hover {
+    background-color: rgba(75, 85, 99, 0.3);
+}
+
+.admin-table-cell {
+    @apply px-6 py-4 text-sm;
+    color: var(--admin-text-main);
+}
+
+.admin-table-cell-nowrap {
+    @apply whitespace-nowrap;
+}
+
+.admin-table-cell-title,
+.admin-table-cell-main {
+    @apply flex items-center space-x-4;
+}
+
+.admin-table-cell-image {
+    @apply h-16 w-16 rounded-xl object-cover flex-shrink-0 shadow-sm;
+    border: 2px solid var(--admin-border-light);
+}
+
+.admin-table-cell-content {
+    @apply min-w-0 flex-1;
+}
+
+.admin-table-cell-title-text {
+    @apply text-sm font-medium truncate;
+    color: var(--admin-text-main);
+}
+
+.admin-table-cell-subtitle {
+    @apply text-sm truncate;
+    color: var(--admin-text-dim);
+}
+
+.admin-table-actions {
+    @apply flex items-center gap-2 whitespace-nowrap flex-wrap;
+}
+
+/* ============================================
+   8. BADGES & STATUS
+============================================ */
+
+.admin-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.admin-badge-success {
+    @apply admin-badge bg-emerald-100 text-emerald-800;
+}
+
+.admin-badge-warning {
+    @apply admin-badge bg-amber-100 text-amber-800;
+}
+
+.admin-badge-info {
+    @apply admin-badge;
+    background-color: rgba(59, 130, 246, 0.5);
+    color: var(--admin-info-light);
+}
+
+.admin-status-published {
+    @apply admin-badge;
+    background-color: rgba(16, 185, 129, 0.2);
+    color: var(--admin-success-light);
+}
+
+.admin-status-draft {
+    @apply admin-badge;
+    background-color: rgba(245, 158, 11, 0.2);
+    color: var(--admin-warning-light);
+}
+
+.admin-status-active {
+    @apply admin-badge;
+    background-color: rgba(59, 130, 246, 0.2);
+    color: var(--admin-info-light);
+}
+
+.admin-category-residential {
+    @apply admin-status-published;
+}
+
+.admin-category-commercial {
+    @apply admin-badge;
+    background-color: rgba(139, 92, 246, 0.2);
+    color: var(--admin-purple);
+}
+
+/* Dashboard Stats */
+.admin-stats-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8;
+}
+
+.admin-stat-icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-2xl text-white;
+}
+
+.admin-stat-content {
+    @apply flex-1;
+}
+
+.admin-stat-value {
+    @apply text-3xl font-bold mb-1;
+    color: var(--admin-text-main);
+}
+
+.admin-stat-label {
+    @apply text-sm;
+    color: var(--admin-text-dim);
+}
+
+.admin-stat-icon-blue {
+    background-color: var(--admin-primary);
+}
+
+.admin-stat-icon-emerald {
+    background-color: var(--admin-success);
+}
+
+.admin-stat-icon-amber {
+    background-color: var(--admin-warning);
+}
+
+.admin-stat-icon-purple {
+    background-color: var(--admin-purple);
+}
+
+.admin-stat-icon-red {
+    background-color: var(--admin-danger);
+}
+
+/* Status Indicators */
+.admin-status-section {
+    @apply flex items-center justify-between p-4 rounded-lg mt-8;
+    background-color: rgba(55, 65, 81, 0.3);
+    border: 1px solid var(--admin-border-light);
+}
+
+.admin-status-info {
+    @apply flex items-center gap-3;
+}
+
+.admin-status-indicator {
+    @apply w-3 h-3 rounded-full;
+}
+
+.admin-status-indicator.published {
+    background-color: var(--admin-success);
+}
+
+.admin-status-indicator.draft {
+    background-color: var(--admin-warning);
+}
+
+.admin-status-text {
+    @apply font-medium;
+    color: var(--admin-text-main);
+}
+
+.admin-last-updated {
+    @apply text-sm;
+    color: var(--admin-text-dim);
+}
+
+/* ============================================
+   9. NAVIGATION & DROPDOWNS
+============================================ */
+
+.admin-dropdown {
+    @apply relative;
+}
+
+.admin-dropdown-trigger {
+    @apply w-full text-left focus:outline-none focus:ring-2 rounded-lg;
+}
+
+.admin-dropdown-trigger:hover {
+    background-color: var(--admin-bg-input);
+}
+
+.admin-dropdown-trigger i:last-child {
+    transition: transform 0.2s ease-in-out;
+}
+
+.admin-dropdown-trigger.active i:last-child {
+    transform: rotate(180deg);
+}
+
+.admin-dropdown-content {
+    @apply max-h-0 overflow-hidden transition-all duration-300 ease-in-out;
+}
+
+.admin-dropdown-content.open {
+    @apply max-h-96 mt-2;
+}
+
+.admin-dropdown-content a {
+    @apply block transition-colors duration-150;
+}
+
+.admin-dropdown-content a:hover {
+    color: var(--admin-text-main);
+    background-color: var(--admin-bg-input);
+}
+
+/* Bulk Import Dropdown */
+#bulk-import-dropdown {
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    z-index: 50;
+}
+
+#bulk-import-dropdown.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+#import-backdrop {
+    transition: opacity 0.2s ease-in-out;
+    z-index: 40;
+}
+
+#import-backdrop.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ============================================
+   10. UTILITIES
+============================================ */
+
+.admin-container-3xl {
+    @apply max-w-4xl;
+}
+
+.admin-flex-start {
+    @apply flex items-center justify-start;
+}
+
+.admin-flex-between {
+    @apply flex items-center justify-between;
+}
+
+.admin-flex-center {
+    @apply flex items-center justify-center;
+}
+
+.admin-flex-end {
+    @apply flex items-center justify-end;
+}
+
+.admin-text-muted {
+    color: var(--admin-text-muted);
+}
+
+.admin-divider {
+    @apply h-px my-6;
+    background-color: var(--admin-border);
+}
+
+.admin-back-link {
+    @apply transition-colors inline-flex items-center;
+    color: var(--admin-text-dim);
+}
+
+.admin-back-link:hover {
+    color: var(--admin-text-main);
+}
+
+.admin-sr-only {
+    @apply sr-only;
+}
+
+.admin-gap-4 {
+    @apply gap-4;
+}
+
+.admin-mt-6 {
+    @apply mt-6;
+}
+
+.admin-mt-8 {
+    @apply mt-8;
+}
+
+/* Checkboxes */
+.admin-checkbox-group {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4;
+}
+
+.admin-checkbox-item {
+    @apply relative flex items-center space-x-3 p-4 rounded-lg cursor-pointer transition-colors;
+    background-color: rgba(55, 65, 81, 0.5);
+    border: 1px solid var(--admin-border-light);
+}
+
+.admin-checkbox-item:hover {
+    border-color: var(--admin-border-light);
+}
+
+.admin-checkbox {
+    @apply w-4 h-4 rounded;
+    color: var(--admin-primary);
+    background-color: var(--admin-bg-input);
+    border-color: var(--admin-border);
+}
+
+.admin-checkbox:focus {
+    ring-color: var(--admin-primary);
+}
+
+.admin-checkbox-content {
+    @apply flex items-center space-x-2;
+    color: var(--admin-text-muted);
+}
+
+/* Empty States */
+.admin-empty-state {
+    @apply flex flex-col items-center justify-center py-12 text-center;
+}
+
+.admin-empty-state i,
+.admin-empty-icon {
+    @apply text-4xl mb-4;
+    color: var(--admin-text-dim);
+}
+
+.admin-empty-state .title,
+.admin-empty-title {
+    @apply text-lg font-medium mb-2;
+    color: var(--admin-text-muted);
+}
+
+.admin-empty-state .description,
+.admin-empty-description {
+    color: var(--admin-text-dim);
+}
+
+/* Filters */
+.admin-filter-group {
+    @apply flex flex-col space-y-1;
+}
+
+.admin-filter-actions {
+    @apply flex items-center gap-4 mt-6;
+}
+
+/* Mobile Utilities */
+.admin-mobile-only {
+    @apply block md:hidden;
+}
+
+.admin-desktop-only {
+    @apply hidden md:block;
+}
+
+.admin-mobile-card {
+    @apply rounded-lg p-4 space-y-3 mb-4;
+    background-color: var(--admin-bg-input);
+    border: 1px solid var(--admin-border-light);
+}
+
+.admin-mobile-header {
+    @apply flex justify-between items-start mb-3;
+}
+
+.admin-mobile-title {
+    @apply font-medium text-sm;
+    color: var(--admin-text-main);
+}
+
+.admin-mobile-subtitle {
+    @apply text-xs mt-1;
+    color: var(--admin-text-dim);
+}
+
+.admin-mobile-content {
+    @apply space-y-2 text-sm;
+    color: var(--admin-text-muted);
+}
+
+.admin-mobile-actions {
+    @apply flex gap-2 mt-3;
+}
+
+/* Show Pages (Hero Sections) */
+.admin-project-hero {
+    @apply relative w-full h-96 rounded-xl overflow-hidden mb-8;
+}
+
+.admin-hero-image {
+    @apply w-full h-full object-cover;
+}
+
+.admin-hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent;
+}
+
+.admin-hero-content {
+    @apply absolute bottom-0 left-0 right-0 p-8 text-white;
+}
+
+.admin-hero-meta {
+    @apply flex items-center gap-4 mb-4;
+}
+
+.admin-category-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+}
+
+.admin-category-badge.residential {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: var(--admin-success-light);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.admin-category-badge.commercial {
+    background-color: rgba(139, 92, 246, 0.2);
+    color: var(--admin-purple);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.admin-category-badge.media {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: var(--admin-primary-light);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.admin-date-badge {
+    @apply inline-flex items-center gap-2 text-sm;
+    color: var(--admin-text-muted);
+}
+
+.admin-hero-title {
+    @apply text-3xl font-bold mb-3 leading-tight;
+}
+
+.admin-hero-description {
+    @apply text-lg leading-relaxed max-w-3xl;
+    color: #e5e7eb;
+}
+
+.admin-show-content {
+    @apply space-y-8;
+}
+
+.admin-description-content {
+    @apply leading-relaxed whitespace-pre-line;
+    color: var(--admin-text-muted);
+}
+
+.admin-facilities-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4;
+}
+
+.admin-facility-item {
+    @apply flex items-center gap-3 p-3 rounded-lg;
+    background-color: rgba(55, 65, 81, 0.5);
+    border: 1px solid var(--admin-border-light);
+}
+
+.admin-facility-item i {
+    color: var(--admin-primary-light);
+}
+
+.admin-facility-item span {
+    @apply text-sm;
+    color: var(--admin-text-muted);
+}
+
+/* Global Overflow Fixes */
+.admin-card,
+.admin-content-container,
+.admin-form-container {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.admin-card pre,
+.admin-content-container pre,
+.admin-form-container pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.admin-card p,
+.admin-content-container p,
+.admin-form-container p,
+.admin-card div,
+.admin-content-container div,
+.admin-form-container div {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.admin-card code,
+.admin-content-container code,
+.admin-form-container code {
+    word-break: break-all;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+/* ============================================
+   11. RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 1024px) {
+    .admin-main-content {
+        @apply mr-0;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Layout */
+    .admin-page-header {
+        @apply flex-col items-start gap-4 p-4;
+    }
+
+    .admin-form-row-2 {
+        @apply grid-cols-1;
+    }
+
+    .admin-content-area {
+        @apply p-3 pt-16;
+    }
+
+    /* Buttons */
+    .admin-btn {
+        @apply px-3 py-2 text-xs;
+    }
+
+    .admin-page-title {
+        @apply text-lg;
+    }
+
+    /* Tables */
+    .admin-table-container {
+        @apply overflow-x-auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--admin-border-light) var(--admin-border);
+    }
+
+    .admin-table-container::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .admin-table-container::-webkit-scrollbar-track {
+        background-color: var(--admin-border);
+    }
+
+    .admin-table-container::-webkit-scrollbar-thumb {
+        background-color: var(--admin-border-light);
+        @apply rounded;
+    }
+
+    .admin-table,
+    .admin-main-table {
+        min-width: 600px;
+    }
+
+    .admin-table-cell {
+        @apply px-4 py-3;
+    }
+
+    .admin-mobile-actions .admin-btn {
+        @apply flex-1 justify-center text-xs px-2 py-1;
+    }
+
+    /* Text truncation */
+    .admin-table-cell-title-text {
+        @apply truncate;
+        max-width: 120px;
+    }
+
+    .admin-table-cell-subtitle {
+        @apply truncate;
+        max-width: 150px;
+    }
+
+    /* Prevent horizontal overflow */
+    body {
+        overflow-x: hidden;
+    }
+
+    .admin-main-content,
+    .admin-content-area {
+        max-width: 100vw;
+        overflow-x: hidden;
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-flex-end {
+        @apply flex-col items-stretch gap-2;
+    }
+
+    .admin-gap-4 {
+        @apply space-x-0 space-y-2 flex-col;
+    }
+
+    .admin-stats-grid {
+        @apply grid-cols-1;
+    }
+
+    .admin-filter-actions {
+        @apply flex-col space-y-2;
+    }
+
+    .admin-filter-actions .admin-btn {
+        @apply w-full justify-center;
+    }
+}

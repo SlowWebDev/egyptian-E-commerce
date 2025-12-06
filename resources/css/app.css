@@ -1,0 +1,235 @@
+/**
+ * @author SlowWebDev
+ * @version 2.0
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   1. CSS VARIABLES - THEME COLORS
+   ============================================ */
+:root {
+    /* === Primary Brand Color === */
+    --primary: #f97316;
+    --primary-hover: #ea580c;
+    --primary-light: #fb923c;
+    --primary-dark: #c2410c;
+
+    /* === Secondary/Accent Color === */
+    --secondary: #eab308;
+    --secondary-hover: #ca8a04;
+    --secondary-light: #fde047;
+    --secondary-dark: #a16207;
+
+    /* === Neutral Colors === */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-400: #9ca3af;
+    --gray-700: #374151;
+    --gray-900: #111827;
+
+    /* === Text Colors === */
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --text-inverted: #ffffff;
+
+    /* === Status Colors === */
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+}
+
+/* ============================================
+   2. BASE STYLES
+============================================ */
+
+@layer base {
+    html {
+        @apply scroll-smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-display: swap;
+    }
+
+    body {
+        @apply font-sans leading-relaxed overflow-x-hidden;
+        font-family: "Cairo", "Inter", sans-serif;
+        font-display: swap;
+        color: var(--text-primary);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-bold leading-relaxed;
+        font-display: swap;
+        padding-bottom: 0.1em;
+        /* Prevent bottom clipping */
+    }
+
+    img {
+        content-visibility: auto;
+    }
+}
+
+/* ============================================
+   3. LAYOUT COMPONENTS
+============================================ */
+
+@layer components {
+
+    /* Container */
+    .container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    /* Navigation Links */
+    .nav-link {
+        @apply relative inline-block overflow-hidden;
+    }
+
+    .nav-link::before {
+        content: "";
+        @apply absolute inset-0 rounded-lg bg-white/10;
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.35s ease-in-out;
+        z-index: -1;
+    }
+
+    .nav-link:hover::before {
+        transform: scaleY(1);
+    }
+}
+
+/* ============================================
+   4. PHONE INPUT CUSTOMIZATION
+============================================ */
+
+/* International Tel Input */
+.iti__country-name,
+.iti__selected-dial-code {
+    color: black;
+}
+
+/* ============================================
+   5. LOADING & ANIMATIONS
+============================================ */
+
+/* Skeleton Loading Animation */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg,
+            var(--gray-200) 25%,
+            var(--gray-100) 37%,
+            var(--gray-200) 63%);
+    background-size: 400% 100%;
+    animation: skeleton-shimmer 1.4s ease infinite;
+}
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+/* Swiper Lazy Loading Spinner */
+.swiper-lazy-preloader {
+    border: 2px solid var(--primary);
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Modal Fade Animation */
+#modal-image {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.3s ease-out;
+}
+
+#modal-image.scale-95 {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   6. RESPONSIVE DESIGN
+============================================ */
+
+/* Tablet Devices */
+@media (max-width: 768px) {
+    .hero-swiper .swiper-pagination-bullet {
+        @apply w-1 h-1 mx-1;
+    }
+
+    .hero-swiper .swiper-pagination-bullet-active {
+        @apply w-2 h-2;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 640px) {
+    .hero-swiper h1 span:first-child {
+        @apply text-4xl;
+    }
+
+    .hero-swiper h1 span:last-child {
+        @apply text-3xl;
+    }
+}
+
+/* ============================================
+   7. PRINT STYLES
+============================================ */
+
+@media print {
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+        color: black;
+    }
+
+    /* Hide navigation and interactive elements */
+    nav,
+    button,
+    .no-print {
+        display: none !important;
+    }
+}
